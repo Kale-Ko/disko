@@ -152,7 +152,7 @@ in
       default = ''
         # create the filesystem only if the device seems empty
         if ! (blkid "${config.device}" -o export | grep -q '^TYPE='); then
-          mkfs.btrfs "${config.device}" ${toString config.extraArgs}
+          mkfs.btrfs "${config.device}" ${lib.escapeShellArgs config.extraArgs}
         fi
         ${lib.optionalString (config.swap != { } || config.subvolumes != { }) ''
           if (blkid "${config.device}" -o export | grep -q '^TYPE=btrfs$'); then

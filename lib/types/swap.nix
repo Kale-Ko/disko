@@ -99,7 +99,7 @@ in
       default = lib.optionalString (!randomEncryptionEnabled) ''
         if ! blkid "${config.device}" -o export | grep -q '^TYPE='; then
           mkswap \
-            ${toString config.extraArgs} \
+            ${lib.escapeShellArgs config.extraArgs} \
             "${config.device}"
         fi
       '';

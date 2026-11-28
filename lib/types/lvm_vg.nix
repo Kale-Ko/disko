@@ -123,7 +123,7 @@ in
           readarray -t lvm_devices < <(cat "$disko_devices_dir"/lvm_${lib.escapeShellArg config.name})
           if ! vgdisplay "${config.name}" >/dev/null; then
             vgcreate "${config.name}" \
-              ${toString config.extraArgs} \
+              ${lib.escapeShellArgs config.extraArgs} \
               "''${lvm_devices[@]}"
           fi
           ${lib.concatMapStrings (lv: ''

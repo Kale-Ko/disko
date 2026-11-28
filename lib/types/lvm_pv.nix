@@ -45,7 +45,7 @@
       inherit config options;
       default = ''
         if ! (blkid "${config.device}" | grep -q 'TYPE='); then
-          pvcreate "${config.device}" ${toString config.extraArgs}
+          pvcreate "${config.device}" ${lib.escapeShellArgs config.extraArgs}
         fi
         echo "${config.device}" >>"$disko_devices_dir"/lvm_${lib.escapeShellArg config.vg}
       '';

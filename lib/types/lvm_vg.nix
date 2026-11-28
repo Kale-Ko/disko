@@ -29,6 +29,11 @@ in
       internal = true;
       description = "Type";
     };
+    extraArgs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "Extra arguments";
+    };
     lvs = lib.mkOption {
       type = lib.types.attrsOf (
         lib.types.submodule (
@@ -118,6 +123,7 @@ in
           readarray -t lvm_devices < <(cat "$disko_devices_dir"/lvm_${lib.escapeShellArg config.name})
           if ! vgdisplay "${config.name}" >/dev/null; then
             vgcreate "${config.name}" \
+              ${toString config.extraArgs} \
               "''${lvm_devices[@]}"
           fi
           ${lib.concatMapStrings (lv: ''

@@ -23,6 +23,11 @@
       type = lib.types.str;
       description = "Volume group";
     };
+    extraArgs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "Extra arguments";
+    };
     _parent = lib.mkOption {
       internal = true;
       default = parent;
@@ -40,7 +45,7 @@
       inherit config options;
       default = ''
         if ! (blkid "${config.device}" | grep -q 'TYPE='); then
-          pvcreate "${config.device}"
+          pvcreate "${config.device}" ${toString config.extraArgs}
         fi
         echo "${config.device}" >>"$disko_devices_dir"/lvm_${lib.escapeShellArg config.vg}
       '';
